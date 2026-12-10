@@ -239,7 +239,6 @@ footer p { margin: 0 0 10px; }
 .claims-spark { color: var(--accent); width: 100%; height: auto; display: block; }
 
 /* Landing: marketing sections, connect tabs, code blocks */
-.top-nav .os-link { color: var(--accent); font-weight: 600; }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
 .cta .btn { display: inline-flex; align-items: center; text-decoration: none; }
 .features { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }

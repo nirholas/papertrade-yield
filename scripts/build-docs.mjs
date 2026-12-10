@@ -21,7 +21,6 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PKG = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 export const ORIGIN = PKG.homepage.replace(/\/+$/, '');
 const REPO = 'https://github.com/nirholas/papertrade-yield';
-const OS_URL = 'https://papertrade-os.pages.dev/?open=yield';
 const DISCLAIMER = 'Unofficial, not affiliated with Papertrade. High leverage can lose your whole margin. Not financial advice.';
 
 const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -239,7 +238,6 @@ function pageHtml(page, pages) {
   <nav class="bar-links" aria-label="Site">
     <a href="/">App</a>
     <a href="${REPO}" rel="noopener">GitHub</a>
-    <a href="${OS_URL}" rel="noopener">Open in Papertrade OS</a>
     <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark and light theme">Theme</button>
   </nav>
 </header>
@@ -545,10 +543,9 @@ a:hover { text-decoration-thickness: 2px; }
   .sidebar { display: none; position: static; max-height: none; margin-bottom: 20px; padding: 8px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); }
   .sidebar.open { display: flex; }
   .bar-links a:not(:last-child) { display: none; }
-  .bar-links a[href*="papertrade-os"] { display: inline; }
   .search { order: 5; flex-basis: 100%; max-width: none; }
 }
-@media (max-width: 480px) { .bar-links a[href*="papertrade-os"] { display: none; } .pager { grid-template-columns: 1fr; } .pager .next { grid-column: 1; } }
+@media (max-width: 480px) { .pager { grid-template-columns: 1fr; } .pager .next { grid-column: 1; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .icon-btn { transition: none; } }
 `;
 

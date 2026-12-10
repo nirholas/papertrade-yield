@@ -6,7 +6,7 @@ order: 8
 
 # Self-hosting on Cloudflare
 
-The site is static files plus Pages Functions. There is no database, no KV and no secret. You need Node 20 or newer and a Cloudflare account.
+The site is static files plus Pages Functions. There is no database, no KV and no secret. You need Node `^22.20.0 || >=24.5.0` and a Cloudflare account.
 
 ## Run locally
 

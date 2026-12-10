@@ -1,17 +1,13 @@
 # papertrade-yield
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-0a8f5b?style=flat-square)](LICENSE)
-[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://github.com/nirholas/papertrade-yield)
 [![HyperEVM](https://img.shields.io/badge/HyperEVM-chain_999-0a8f5b?style=flat-square)](https://papertrade.xyz)
-[![GitHub stars](https://img.shields.io/github/stars/nirholas/papertrade-yield?style=flat-square&color=0a8f5b)](https://github.com/nirholas/papertrade-yield/stargazers)
-[![Last commit](https://img.shields.io/github/last-commit/nirholas/papertrade-yield?style=flat-square&color=0a8f5b)](https://github.com/nirholas/papertrade-yield/commits/main)
 [![MCP](https://img.shields.io/badge/MCP-streamable--http-0a8f5b?style=flat-square)](https://papertrade-yield.pages.dev/docs/mcp/)
-[![Docs](https://img.shields.io/badge/docs-online-0a8f5b?style=flat-square)](https://papertrade-yield.pages.dev/docs/)
 [![Unofficial](https://img.shields.io/badge/community-unofficial-lightgrey?style=flat-square)](#the-papertrade-toolkit)
 
 [Live site](https://papertrade-yield.pages.dev) · [Docs](https://papertrade-yield.pages.dev/docs/) · [MCP](https://papertrade-yield.pages.dev/mcp) · [Issues](https://github.com/nirholas/papertrade-yield/issues) · [Discussions](https://github.com/nirholas/papertrade-yield/discussions) · [Papertrade](https://papertrade.xyz) · [Toolkit](#the-papertrade-toolkit)
 
-Unofficial PAPER staking and yield dashboard for [Papertrade](https://papertrade.xyz), the fully on-chain 1000x synthetic perps exchange on HyperEVM (chain 999). Not affiliated with Papertrade. High leverage can lose your whole margin.
+papertrade-yield is an unofficial PAPER staking and yield dashboard, with a read-only MCP server, for [Papertrade](https://papertrade.xyz), the fully on-chain 1000x synthetic perps exchange on HyperEVM (chain 999). Despite the name, Papertrade is not paper trading: it uses real USDC margin, and staking transactions move real tokens. Not affiliated with Papertrade. High leverage can lose your whole margin.
 
 PAPER is minted to traders who lose. Staked PAPER earns USDC from protocol revenue. This app shows what stakers actually earned, and lets you stake, unstake and claim from your own wallet. Reward distribution into the pool is run by the Papertrade relayer, not by users.
 
@@ -47,13 +43,14 @@ Markdown sources are in `docs/` and render to `/docs/` with search, a table of c
 ## Quick start
 
 ```
-npm install
+git clone https://github.com/nirholas/papertrade-yield && cd papertrade-yield
+npm install           # Node ^22.20.0 || >=24.5.0
 npm test
 npm run typecheck
 npm run dev:site      # http://localhost:8795
 ```
 
-The SDK is installed from `github:nirholas/papertrade-sdk`.
+The SDK is installed from `github:nirholas/papertrade-sdk` (it is not on npm), and this app is not published to npm either.
 
 ## Architecture
 
@@ -79,13 +76,48 @@ No secrets are needed.
 ## Deploy
 
 ```
-gh repo create nirholas/papertrade-yield --public --source . --push
 npm run build:site && cd site && npx wrangler pages deploy --project-name papertrade-yield --branch main
 ```
 
+`npm run deploy:site` does the same and needs a Cloudflare login.
+
+## FAQ
+
+### What is papertrade-yield?
+
+A dashboard for PAPER, the protocol token Papertrade mints to traders who lose and lets anyone stake to earn USDC from protocol revenue. It shows protocol totals, the mint curve, realized USDC paid to stakers, on-chain claims and a wallet view, and lets you stake, unstake and claim from your own wallet.
+
+### Why is there no APR on the home page?
+
+PAPER has no market price, and a percentage return needs one. Yield is shown as USDC per 1M PAPER per day, computed from hourly `paperRevenue` divided by mean staked PAPER. You can enter a price you want to test to see an implied APR.
+
+### Is the yield a forecast?
+
+No. It is realized history. Future yield depends on trading losses, staking participation and the protocol.
+
+### Can it move my funds?
+
+Only you can, from the web app: your browser wallet signs an EIP-712 Stake, Unstake or Claim intent after a confirmation dialog, and the Papertrade relayer submits it. No key reaches the site, and the MCP server and scripts never sign anything. Reward distribution into the pool is run by the relayer.
+
+### Can an AI assistant stake or claim for me?
+
+No. The seven MCP tools at https://papertrade-yield.pages.dev/mcp are read-only, and `plan_staking_action` returns an unsigned plan with `unsigned: true` for you to sign in your own wallet.
+
+### How do I connect Claude or another MCP client?
+
+`claude mcp add --transport http papertrade-yield https://papertrade-yield.pages.dev/mcp`. No API key is needed; the server is rate limited to 60 tool calls per minute per IP. Other clients are in [Connect your AI](https://papertrade-yield.pages.dev/docs/connect-your-ai/).
+
+### Where does the data come from?
+
+The public Papertrade API at `exchange.papertrade.xyz` and public HyperEVM RPC providers, plus `PaperStaking` `Claimed` logs. Nothing is stored. `/api/staking` is cached for 60 seconds and claims for 5 minutes, and the reconstruction is cross-checked against on-chain `accRewardPerShare`.
+
+### Can I run my own copy?
+
+Yes, on Cloudflare Pages. No database, no KV and no secrets are needed, and `PAPERTRADE_API_URL` is optional. See [self-hosting](docs/self-hosting.md).
+
 ## The Papertrade toolkit
 
-Nine open-source building blocks for [Papertrade](https://papertrade.xyz), the fully on-chain 1000x perps exchange on Hyperliquid HyperEVM. Use them together or on their own.
+Ten open-source building blocks for [Papertrade](https://papertrade.xyz), the fully on-chain 1000x perps exchange on Hyperliquid HyperEVM. Use them together or on their own.
 
 | Project | What it does |
 |---|---|

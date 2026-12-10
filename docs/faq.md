@@ -42,6 +42,6 @@ The public Papertrade API at `exchange.papertrade.xyz` and public HyperEVM RPC p
 
 No. It is an unofficial project, not affiliated with Papertrade. Source: [github.com/nirholas/papertrade-yield](https://github.com/nirholas/papertrade-yield), licensed Apache-2.0.
 
-## Can I open it inside Papertrade OS?
+## Can I embed it?
 
-Yes: [Open in Papertrade OS](https://papertrade-os.pages.dev/?open=yield). The app also supports `?embed=1` to show only the product.
+The app supports `?embed=1` to show only the product, and the app route allows framing by itself and other `*.pages.dev` pages. See [security](/docs/security/).
